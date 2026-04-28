@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>简快课程体系流程图</title>
+  <style>
+    :root {
+      --bg: #f6f0e6;
+      --ink: #1f2b37;
+      --muted: #6e7986;
+      --brand: #7b2428;
+      --brand-2: #d8b26c;
+      --panel: rgba(255,255,255,0.9);
+      --line: rgba(31,43,55,0.1);
+      --shadow: 0 18px 50px rgba(65, 44, 28, 0.12);
+      --radius: 24px;
+      --theme-col-width: 220px;
+      --stage-col-width: 320px;
+      --row-height: 280px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(216,178,108,0.22), transparent 25%),
+        radial-gradient(circle at 100% 10%, rgba(123,36,40,0.1), transparent 24%),
+        linear-gradient(180deg, #f8f2e8 0%, #f3ebdf 100%);
+    }
+    .page {
+      width: min(calc(100vw - 24px), 1800px);
+      margin: 0 auto;
+      padding: 24px 0 56px;
+    }
+    .hero {
+      padding: 34px 36px;
+      border-radius: 30px;
+      color: white;
+      background: linear-gradient(135deg, rgba(123,36,40,0.97), rgba(44,27,28,0.96));
+      box-shadow: var(--shadow);
+    }
+    .eyebrow {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--brand-2);
+      margin-bottom: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(30px, 4.8vw, 56px);
+      line-height: 1.08;
+    }
+    .hero p {
+      max-width: 980px;
+      line-height: 1.8;
+      color: rgba(255,255,255,0.86);
+      margin: 16px 0 0;
+      font-size: 16px;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 22px;
+    }
+    .toolbar button {
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      background: rgba(255,255,255,0.14);
+      color: white;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .toolbar button:hover {
+      background: rgba(255,255,255,0.22);
+    }
+    .toolbar .hint {
+      display: flex;
+      align-items: center;
+      color: rgba(255,255,255,0.76);
+      font-size: 13px;
+      padding-left: 6px;
+    }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .summary-card {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 20px;
+      padding: 16px 18px;
+    }
+    .summary-top {
+      color: rgba(255,255,255,0.72);
+      font-size: 12px;
+      margin-bottom: 8px;
+    }
+    .summary-card h3 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.4;
+    }
+    .summary-card p {
+      margin: 10px 0 4px;
+      color: white;
+      font-size: 14px;
+    }
+    .summary-card span {
+      font-size: 13px;
+      color: rgba(255,255,255,0.74);
+    }
+    .section-title {
+      margin: 34px 0 10px;
+      color: #4f2325;
+      font-size: 28px;
+    }
+    .section-desc {
+      margin: 0 0 18px;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+    .persona-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+      margin: 0 0 24px;
+    }
+    .persona-card {
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(255,255,255,0.78);
+      border-radius: 22px;
+      box-shadow: var(--shadow);
+      padding: 18px 18px 16px;
+    }
+    .persona-name {
+      color: var(--brand);
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .persona-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.7;
+      font-size: 14px;
+    }
+    .group-theme-list {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .group-theme-chip {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 6px 10px;
+      background: rgba(123,36,40,0.08);
+      color: var(--brand);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .mega-flow {
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.75);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+    }
+    .flow-grid-scroll {
+      overflow-x: auto;
+      overflow-y: auto;
+      padding-bottom: 10px;
+    }
+    .flow-grid {
+      min-width: calc(var(--theme-col-width) + 10 * var(--stage-col-width));
+      display: grid;
+      grid-template-columns: var(--theme-col-width) repeat(10, var(--stage-col-width));
+      grid-auto-rows: minmax(108px, auto);
+      gap: 14px;
+      align-items: stretch;
+    }
+    .grid-cell {
+      border-radius: 18px;
+      box-shadow: 0 10px 26px rgba(65, 44, 28, 0.08);
+    }
+    .grid-corner {
+      position: sticky;
+      left: 0;
+      z-index: 5;
+      background: linear-gradient(135deg, rgba(123,36,40,0.96), rgba(66,33,35,0.96));
+      color: white;
+      min-height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .grid-header {
+      position: sticky;
+      top: 0;
+      z-index: 4;
+      min-height: 108px;
+      padding: 14px 16px;
+      background: linear-gradient(135deg, rgba(123,36,40,0.96), rgba(66,33,35,0.96));
+      color: white;
+    }
+    .header-phase {
+      color: var(--brand-2);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .grid-header h3 {
+      margin: 10px 0 0;
+      font-size: 20px;
+      line-height: 1.35;
+    }
+    .theme-label {
+      position: sticky;
+      left: 0;
+      z-index: 3;
+      min-height: var(--row-height);
+      padding: 18px 16px;
+      background: linear-gradient(180deg, var(--theme-bg) 0%, #ffffff 100%);
+      border: 2px solid var(--theme-border);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .theme-kicker {
+      color: var(--theme-tag);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .theme-label h3 {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.45;
+    }
+    .theme-group-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .theme-group-chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 10px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.72);
+      color: var(--theme-tag);
+      border: 1px solid rgba(0,0,0,0.05);
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .theme-cell {
+      min-height: var(--row-height);
+      background: linear-gradient(180deg, var(--theme-bg) 0%, #ffffff 100%);
+      border: 2px solid var(--theme-border);
+      padding: 14px;
+    }
+    .theme-cell.is-empty {
+      opacity: 0.62;
+      background: linear-gradient(180deg, color-mix(in srgb, var(--theme-bg) 55%, white) 0%, #f7f2ea 100%);
+    }
+    .cell-editor {
+      height: 100%;
+      outline: none;
+      border-radius: 12px;
+      padding: 2px;
+      overflow: auto;
+    }
+    .cell-editor:focus,
+    .theme-label:focus {
+      box-shadow: 0 0 0 3px rgba(38, 106, 231, 0.22);
+      background: rgba(255,255,255,0.75);
+    }
+    .cell-editor ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      line-height: 1.55;
+      font-size: 14px;
+      color: #34424e;
+    }
+    .cell-empty {
+      color: #98a1ab;
+      font-size: 14px;
+      padding-top: 6px;
+    }
+    .gap-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .gap-card {
+      background: linear-gradient(180deg, var(--theme-bg) 0%, #ffffff 100%);
+      border: 2px solid var(--theme-border);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      padding: 18px 20px;
+    }
+    .gap-card-head h3 {
+      margin: 8px 0 0;
+      font-size: 24px;
+      line-height: 1.35;
+    }
+    .gap-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .gap-columns section {
+      background: rgba(255,255,255,0.74);
+      border: 1px solid rgba(0,0,0,0.05);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .gap-columns h4 {
+      margin: 0 0 10px;
+      color: var(--theme-tag);
+      font-size: 16px;
+    }
+    .gap-columns ul {
+      margin: 0;
+      padding-left: 18px;
+      display: grid;
+      gap: 8px;
+      line-height: 1.65;
+      font-size: 14px;
+      color: #34424e;
+    }
+    .footer-note {
+      margin-top: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.75;
+    }
+    @media (max-width: 900px) {
+      :root {
+        --theme-col-width: 180px;
+        --stage-col-width: 260px;
+        --row-height: 250px;
+      }
+      .page {
+        width: min(100vw - 18px, 100%);
+      }
+      .hero {
+        padding: 26px 20px;
+      }
+      .mega-flow {
+        padding: 16px;
+      }
+      .gap-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="hero">
+      <div class="eyebrow">Editable Course Map</div>
+      <h1>简快课程体系总流程图</h1>
+      <p>这版已经改成统一矩阵：左边是主题列标题，右边是各流程阶段列，所有主题按同一行高对齐。你可以直接在网页里编辑内容，并保存到浏览器本地，下次打开这个页面时仍会保留修改。</p>
+      <div class="toolbar">
+        <button id="saveBtn">保存到浏览器</button>
+        <button id="resetBtn">恢复本次生成内容</button>
+        <button id="exportBtn">导出当前网页副本</button>
+        <div class="hint">双击或直接点击内容即可编辑，支持左右滑动浏览全部列</div>
+      </div>
+      <div class="summary-grid">
+        
+        <article class="summary-card">
+          <div class="summary-top">主题</div>
+          <h3>原生/亲子家庭</h3>
+          <p>34 门课程</p>
+          <span>9 个流程节点有内容</span>
+        </article>
+        
+        <article class="summary-card">
+          <div class="summary-top">主题</div>
+          <h3>成长/成功/创造力/情绪</h3>
+          <p>27 门课程</p>
+          <span>6 个流程节点有内容</span>
+        </article>
+        
+        <article class="summary-card">
+          <div class="summary-top">主题</div>
+          <h3>催眠疗愈/助人技术</h3>
+          <p>27 门课程</p>
+          <span>6 个流程节点有内容</span>
+        </article>
+        
+        <article class="summary-card">
+          <div class="summary-top">主题</div>
+          <h3>NLP语言/信念/心智</h3>
+          <p>36 门课程</p>
+          <span>6 个流程节点有内容</span>
+        </article>
+        
+        <article class="summary-card">
+          <div class="summary-top">主题</div>
+          <h3>咨询实操技术/证书班</h3>
+          <p>3 门课程</p>
+          <span>1 个流程节点有内容</span>
+        </article>
+        
+        <article class="summary-card">
+          <div class="summary-top">主题</div>
+          <h3>咨询基础流派学习</h3>
+          <p>2 门课程</p>
+          <span>2 个流程节点有内容</span>
+        </article>
+        
+      </div>
+    </section>
+
+    <h2 class="section-title">Sheet2 用户分层视角</h2>
+    <p class="section-desc">这里把 Sheet2 里的人群维度单独提炼出来，方便你在看流程图之前，先理解每类用户对应哪些主题内容。下面总流程图左侧每个主题标签，也已经补上了它在 Sheet2 中对应的人群覆盖。</p>
+    <section class="persona-grid">
+      
+        <article class="persona-card">
+          <div class="persona-name">泛心理爱好者</div>
+          <p>学习泛心理内容，以调节自身与周边人的关系为主</p>
+          <div class="group-theme-list"><span class="group-theme-chip">原生/亲子家庭</span><span class="group-theme-chip">成长/成功/创造力/情绪</span><span class="group-theme-chip">催眠疗愈/助人技术</span><span class="group-theme-chip">NLP语言/信念/心智</span></div>
+        </article>
+        
+        <article class="persona-card">
+          <div class="persona-name">泛心理导师</div>
+          <p>学习泛心理的专业内容，但暂不具备从事专业的条件，以从业/助人为主</p>
+          <div class="group-theme-list"><span class="group-theme-chip">原生/亲子家庭</span><span class="group-theme-chip">催眠疗愈/助人技术</span><span class="group-theme-chip">NLP语言/信念/心智</span></div>
+        </article>
+        
+        <article class="persona-card">
+          <div class="persona-name">期望成为咨询师</div>
+          <p>已有基础心理学知识学习，需要进入更系统的专业路径</p>
+          <div class="group-theme-list"><span class="group-theme-chip">咨询实操技术/证书班</span><span class="group-theme-chip">咨询基础流派学习</span><span class="group-theme-chip">原生/亲子家庭</span><span class="group-theme-chip">成长/成功/创造力</span><span class="group-theme-chip">催眠疗愈/助人技术</span><span class="group-theme-chip">NLP语言/信念/心智</span></div>
+        </article>
+        
+        <article class="persona-card">
+          <div class="persona-name">已成为咨询师</div>
+          <p>已拥有一定个案量，以进修课程/考证为主，提升咨询胜任力</p>
+          <div class="group-theme-list"><span class="group-theme-chip">咨询实操技术/证书班</span><span class="group-theme-chip">咨询基础流派学习</span><span class="group-theme-chip">催眠疗法</span><span class="group-theme-chip">NLP语言/信念/心智</span></div>
+        </article>
+        
+    </section>
+
+    <h2 class="section-title">总流程图</h2>
+    <p class="section-desc">每一行是一个主题，每一列是一个流程节点。现在不仅有统一颜色和对齐结构，还把 Sheet2 的“适用用户人群”合并进左侧主题区，便于你同时看到课程路径和用户分层。</p>
+    <section class="mega-flow">
+      <div class="flow-grid-scroll">
+        <div class="flow-grid" id="flowGrid">
+          <div class="grid-cell grid-corner"><span>主题列</span></div>
+        <div class="grid-cell grid-header">
+          <div class="header-phase">前端引流</div>
+          <h3>书包测评</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">前端引流</div>
+          <h3>书包课程</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">前端引流</div>
+          <h3>低价课程</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">工具</div>
+          <h3>小程序</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">体验</div>
+          <h3>0元体验</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">首次承接</div>
+          <h3>21天打卡计划</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">首次承接</div>
+          <h3>0-300元课程</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">首次销转</div>
+          <h3>1k-5k课程</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">二次销转</div>
+          <h3>5k-5w课程</h3>
+        </div>
+        
+        <div class="grid-cell grid-header">
+          <div class="header-phase">三次销转</div>
+          <h3>5w以上课程</h3>
+        </div>
+        
+          
+        <div class="grid-cell theme-label"
+             style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+             contenteditable="true"
+             data-editable="theme-3">
+          <div class="theme-kicker">主题</div>
+          <h3>原生/亲子家庭</h3>
+          <div class="theme-group-wrap"><span class="theme-group-chip">泛心理爱好者</span><span class="theme-group-chip">泛心理导师</span><span class="theme-group-chip">期望成为咨询师</span></div>
+        </div>
+        
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="书包测评"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-B">
+                <ul><li>测一测你和孩子的沟通模式</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="书包课程"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-C">
+                <ul><li>亲子关系：孩子一生的幸福密码</li><li>重启你的智慧人生精品课赠送实体书</li><li>重塑心灵</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="低价课程"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-D">
+                <ul><li>《父母是孩子天生的催眠师》</li><li>《5步法疗愈原生家庭》</li><li>李中莹：简快创伤疗愈课</li><li>亲子有效沟通15讲</li><li>李中莹：亲密关系11讲</li><li>亲智聊</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="小程序"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-E">
+                <ul><li>亲智聊</li><li>AI李中莹</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="0元体验"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-F">
+                <ul><li>7天打卡计划</li><li>测评链接</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="21天打卡计划"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-G">
+                <ul><li>21天打卡计划</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="0-300元课程"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-H">
+                <ul><li>《父母是孩子天生的催眠师》</li><li>《5步法疗愈原生家庭》</li><li>测一测你和孩子的沟通模式</li><li>李中莹：简快创伤疗愈课</li><li>亲子关系：孩子一生的幸福密码</li><li>亲子有效沟通15讲</li><li>李中莹：亲密关系11讲</li><li>重启你的智慧人生精品课赠送实体书</li><li>亲智聊</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="1k-5k课程"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-J">
+                <ul><li>《打破原生家庭的魔咒》1</li><li>《打破原生家庭的魔咒》2</li><li>《让爱回家》</li><li>幸福关系学《与系统的关系》</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="5k-5w课程"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-K">
+                <ul><li>《正向创造力父母导师班》一阶</li><li>《亲子导师深度研修班》一阶：高效亲子沟通</li><li>《亲子导师深度研修班》二阶：唤醒孩子学习力</li><li>《亲子导师深度研修班》三阶：父母自我成长</li><li>《李中莹·亲子智慧班》</li><li>《系统排列专业技术班》</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;"
+                 data-stage="5w以上课程"
+                 data-theme="原生/亲子家庭">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-3-L">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+        <div class="grid-cell theme-label"
+             style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+             contenteditable="true"
+             data-editable="theme-4">
+          <div class="theme-kicker">主题</div>
+          <h3>成长/成功/创造力/情绪</h3>
+          <div class="theme-group-wrap"><span class="theme-group-chip">泛心理爱好者</span></div>
+        </div>
+        
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="书包测评"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-B">
+                <ul><li>简快抑郁情绪测试</li><li>测测你的情绪健康指数</li><li>测测你有多久忽视自己了？</li><li>测一测你的情绪智力</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="书包课程"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-C">
+                <ul><li>幸福人生的10大真相</li><li>《企业家心智模式》线上课赠送实体书</li><li>重塑心灵</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="低价课程"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-D">
+                <ul><li>《普通人的英雄之旅》</li><li>简快情绪解压课——跟李中莹学情绪管理</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="小程序"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-E">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="0元体验"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-F">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="21天打卡计划"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-G">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="0-300元课程"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-H">
+                <ul><li>《普通人的英雄之旅》</li><li>幸福人生的10大真相</li><li>简快抑郁情绪测试</li><li>测测你的情绪健康指数</li><li>测测你有多久忽视自己了？</li><li>测一测你的情绪智力</li><li>简快情绪解压课——跟李中莹学情绪管理</li><li>《企业家心智模式》线上课赠送实体书</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="1k-5k课程"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-J">
+                <ul><li>《财富卡点突破实用技巧班》</li><li>《新女性赋能深度疗愈成长班》一阶</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="5k-5w课程"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-K">
+                <ul><li>大智慧合伙人计划内训班《销转实战精英班》</li><li>《绽放天赋大师班》一阶</li><li>《卓越元素解码-新一代企业家》</li><li>《绽放天赋大师班》二阶</li><li>大智慧合伙人计划内训班《金牌IP导师内训班》</li><li>《企业家心智模式》</li><li>大智慧合伙人计划内训班《IP导师商业财富智慧班》</li><li>《财富卡点突破专业训练》</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;"
+                 data-stage="5w以上课程"
+                 data-theme="成长/成功/创造力/情绪">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-4-L">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+        <div class="grid-cell theme-label"
+             style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+             contenteditable="true"
+             data-editable="theme-5">
+          <div class="theme-kicker">主题</div>
+          <h3>催眠疗愈/助人技术</h3>
+          <div class="theme-group-wrap"><span class="theme-group-chip">泛心理爱好者</span><span class="theme-group-chip">泛心理导师</span><span class="theme-group-chip">期望成为咨询师</span></div>
+        </div>
+        
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="书包测评"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-B">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="书包课程"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-C">
+                <ul><li>大师赋能营赠 跟大师学催眠 实体书</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="低价课程"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-D">
+                <ul><li>斯蒂芬·吉利根-大师赋能</li><li>跟大师学催眠:入门版</li><li>8步走出困境，让你的生命能量流动起来</li><li>潜意识之门--生生不息</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="小程序"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-E">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="0元体验"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-F">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="21天打卡计划"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-G">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="0-300元课程"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-H">
+                <ul><li>斯蒂芬·吉利根-大师赋能</li><li>跟大师学催眠:入门版</li><li>8步走出困境，让你的生命能量流动起来</li><li>大师赋能营赠 跟大师学催眠 实体书</li><li>遇见更好的自己体验营</li><li>潜意识之门--生生不息</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="1k-5k课程"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-J">
+                <ul><li>《大师帮你做疗愈》</li><li>《催眠唤醒创造力》</li><li>《新女性赋能深度疗愈成长班》一阶</li><li>《代际传承疗愈》</li><li>《你值得被爱·羞耻感深度疗愈训练营》</li><li>热情变现营——醒觉领导力国际授证导师班三部曲之一</li><li>当挑战来敲门——醒觉领导力国际授证导师班三部曲之二</li><li>当挑战来敲门——醒觉领导力国际授证导师班三部曲之三（线上线下同步）</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="5k-5w课程"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-K">
+                <ul><li>《重新养育珍贵的自己·重建人生剧本·代际传承疗愈》模块C：重建生命赢家剧本</li><li>《跟大师学催眠》</li><li>《新女性赋能深度疗愈成长班》二阶</li><li>《新女性赋能深度疗愈成长班》三阶</li><li>《催眠疗愈国际授证专业训练》</li><li>《催眠大师督导班》</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;"
+                 data-stage="5w以上课程"
+                 data-theme="催眠疗愈/助人技术">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-5-L">
+                <ul><li>《精英催眠营》国际授证班（一阶）</li><li>《精英催眠营》国际授证班（二阶）</li></ul>
+              </div>
+            </div>
+            
+        <div class="grid-cell theme-label"
+             style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+             contenteditable="true"
+             data-editable="theme-6">
+          <div class="theme-kicker">主题</div>
+          <h3>NLP语言/信念/心智</h3>
+          <div class="theme-group-wrap"><span class="theme-group-chip">泛心理爱好者</span><span class="theme-group-chip">泛心理导师</span><span class="theme-group-chip">期望成为咨询师</span><span class="theme-group-chip">已成为咨询师</span></div>
+        </div>
+        
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="书包测评"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-B">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="书包课程"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-C">
+                <ul><li>亲子关系：孩子一生的幸福密码</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="低价课程"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-D">
+                <ul><li>《语言的魔力》14堂⼯具课</li><li>李中莹：简快创伤疗愈课</li><li>亲子有效沟通15讲</li><li>李中莹：亲密关系11讲</li><li>AI李中莹</li><li>李中莹亲录NLP专业执行师线上体验课</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="小程序"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-E">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="0元体验"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-F">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="21天打卡计划"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-G">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="0-300元课程"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-H">
+                <ul><li>《语言的魔力》14堂⼯具课</li><li>李中莹：简快创伤疗愈课</li><li>亲子关系：孩子一生的幸福密码</li><li>亲子有效沟通15讲</li><li>李中莹：亲密关系11讲</li><li>简快NLP自我成长训练营</li><li>AI李中莹</li><li>李中莹亲录NLP专业执行师线上体验课</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="1k-5k课程"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-J">
+                <ul><li>《语言的魔力》4场视频课</li><li>《成功丰盛之路》3天工作坊</li><li>《成功丰盛之路》进阶专业班</li><li>《解码健康年轻活力》5天专业授证班</li><li>《天才的策略：创造卓越未来》5天教练国际授证班</li><li>《NLP人生智慧深度答疑会》</li><li>《语言的魔力》工作坊</li><li>《解码健康年轻活力》3天重塑内在程序训练班</li><li>《天才的策略：创造卓越未来》3天线上工作坊</li><li>《语言的魔力国际教练认证课》6天班——罗伯特·迪尔茨亲授</li><li>李中莹亲授NLP专业执行师证书班（定位费）</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="5k-5w课程"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-K">
+                <ul><li>《人生六智慧》4天</li><li>《信念的魔力》4天</li><li>《卓越心智地图》个人版</li><li>《NLP专业执行师国际标准版》简快总部第四期</li><li>《卓越心智地图教练》国际认证课（一阶）</li><li>《卓越心智地图教练》国际认证课（二阶）</li><li>《NLP高级执行师》一阶</li><li>《NLP高级执行师》二阶</li><li>李中莹亲授NLP专业执行师证书班</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#ECE4FA; --theme-border:#8763C9; --theme-tag:#60409E;"
+                 data-stage="5w以上课程"
+                 data-theme="NLP语言/信念/心智">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-6-L">
+                <ul><li>《李中莹心理导师传承班》</li></ul>
+              </div>
+            </div>
+            
+        <div class="grid-cell theme-label"
+             style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+             contenteditable="true"
+             data-editable="theme-7">
+          <div class="theme-kicker">主题</div>
+          <h3>咨询实操技术/证书班</h3>
+          <div class="theme-group-wrap"><span class="theme-group-chip">期望成为咨询师</span><span class="theme-group-chip">已成为咨询师</span></div>
+        </div>
+        
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="书包测评"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-B">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="书包课程"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-C">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="低价课程"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-D">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="小程序"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-E">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="0元体验"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-F">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="21天打卡计划"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-G">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="0-300元课程"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-H">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="1k-5k课程"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-J">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="5k-5w课程"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-K">
+                <ul><li>《心理咨询面谈与评估》</li><li>《爱的智慧-国际婚姻家庭关系疗愈专业训练》</li><li>《系统排列专业技术班》</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;"
+                 data-stage="5w以上课程"
+                 data-theme="咨询实操技术/证书班">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-7-L">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+        <div class="grid-cell theme-label"
+             style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+             contenteditable="true"
+             data-editable="theme-8">
+          <div class="theme-kicker">主题</div>
+          <h3>咨询基础流派学习</h3>
+          <div class="theme-group-wrap"><span class="theme-group-chip">期望成为咨询师</span><span class="theme-group-chip">已成为咨询师</span></div>
+        </div>
+        
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="书包测评"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-B">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="书包课程"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-C">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="低价课程"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-D">
+                <ul><li>咨询师成长计划简快心理咨询师基础课</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="小程序"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-E">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="0元体验"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-F">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="21天打卡计划"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-G">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell "
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="0-300元课程"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-H">
+                <ul><li>咨询师成长计划简快心理咨询师基础课</li></ul>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="1k-5k课程"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-J">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="5k-5w课程"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-K">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+            <div class="grid-cell theme-cell is-empty"
+                 style="--theme-bg:#EEE8E0; --theme-border:#8B7B67; --theme-tag:#5D4E3C;"
+                 data-stage="5w以上课程"
+                 data-theme="咨询基础流派学习">
+              <div class="cell-editor" contenteditable="true" data-editable="cell-8-L">
+                <div class="cell-empty">暂无</div>
+              </div>
+            </div>
+            
+        </div>
+      </div>
+    </section>
+
+    <h2 class="section-title">当前不同主题链路缺乏的课程</h2>
+    <p class="section-desc">这里不再展示 Sheet2 原表，而是结合 Sheet2 的分层内容，直接提炼出当前各主题在课程链路上的空缺，以及更贴近用户需求的课程研发方向，方便你用于产品规划和课程补位。</p>
+    <section class="gap-grid">
+      
+        <article class="gap-card" style="--theme-bg:#F8E3D7; --theme-border:#D7835B; --theme-tag:#9A4D2B;">
+          <div class="gap-card-head">
+            <div class="theme-kicker">主题缺口</div>
+            <h3>原生/亲子家庭</h3>
+          </div>
+          <div class="gap-columns">
+            <section>
+              <h4>当前缺少的课程</h4>
+              <ul><li>缺少适合“不想成为亲子导师”的用户课程，这类用户主要包括父母、职场人士、企业家，他们更想解决家庭关系、亲子沟通、自我状态和家庭氛围，而不是进入导师成长路径</li><li>在千元和万元价格带，市场上更受欢迎的通常是“父母训练营”“青春期沟通营”“家庭关系修复营”“高管父母平衡课”这类问题导向课程，而当前链路里对应产品还不够清晰</li></ul>
+            </section>
+            <section>
+              <h4>根据用户需求的课程研发思路</h4>
+              <ul><li>围绕父母用户，研发 1k-5k 的“骄傲父母训练营”“青春期冲突沟通营”“高能量家庭关系营”，采用直播带练、作业打卡、案例答疑的形式，解决高频家庭痛点</li><li>围绕职场人士和企业家，研发 5k-5w 的“事业与家庭平衡营”“企业家家庭关系进阶营”“高势能父母教养营”，采用线下工作坊+小组教练+家庭作业陪跑的形式，强调家庭关系与领导力、亲密关系、亲子教养的联动</li></ul>
+            </section>
+          </div>
+        </article>
+        
+        <article class="gap-card" style="--theme-bg:#FBE9D1; --theme-border:#D4A247; --theme-tag:#986A17;">
+          <div class="gap-card-head">
+            <div class="theme-kicker">主题缺口</div>
+            <h3>成长/成功/创造力/情绪</h3>
+          </div>
+          <div class="gap-columns">
+            <section>
+              <h4>当前缺少的课程</h4>
+              <ul><li>高价段集中在商业、财富、企业家内容，泛心理导师的人群承接不够清晰</li><li>缺少面向准咨询师/已成为咨询师的专业化成长情绪专题产品</li></ul>
+            </section>
+            <section>
+              <h4>根据用户需求的课程研发思路</h4>
+              <ul><li>增加“情绪教练”“成长带领人”方向的中高客单训练营</li><li>把成长/创造力主题拆成大众成长线和专业助人线两条产品路径</li></ul>
+            </section>
+          </div>
+        </article>
+        
+        <article class="gap-card" style="--theme-bg:#E2EDF9; --theme-border:#5B90C8; --theme-tag:#2F6297;">
+          <div class="gap-card-head">
+            <div class="theme-kicker">主题缺口</div>
+            <h3>催眠疗愈/助人技术</h3>
+          </div>
+          <div class="gap-columns">
+            <section>
+              <h4>当前缺少的课程</h4>
+              <ul><li>前端低门槛产品有，但中段承接和高阶旗舰的价值区分还不够清楚</li><li>缺少面向“对催眠感兴趣，但不想成为心理导师、心理咨询师”的用户内容，这类用户更关心如何用催眠疗愈帮助自己缓解情绪压力、改善睡眠、修复关系、提升状态</li></ul>
+            </section>
+            <section>
+              <h4>根据用户需求的课程研发思路</h4>
+              <ul><li>补“催眠疗愈专题工作坊”系列，形成模块化中段产品</li><li>围绕“催眠帮助自己”的需求重写中高客单产品，如“催眠情绪修复营”“催眠睡眠提升营”“催眠关系疗愈营”“催眠自我成长工作坊”，形式上以体验式练习、带领式冥想、自我暗示脚本、连续21天陪伴训练为主，而不是直接导向证书班</li></ul>
+            </section>
+          </div>
+        </article>
+        
+        <article class="gap-card" style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;">
+          <div class="gap-card-head">
+            <div class="theme-kicker">主题缺口</div>
+            <h3>咨询实操技术/证书班</h3>
+          </div>
+          <div class="gap-columns">
+            <section>
+              <h4>当前缺少的课程</h4>
+              <ul><li>现有证书班并非空白，NLP、催眠相关证书班其实已经覆盖了这一块，但在网页表达里还没有被完整归入“咨询实操技术/证书班”视角</li><li>真正的缺口是缺少更贴近简快主流流量来源的家庭/亲子方向证书班与实操课，无法把亲子引流用户自然转成家庭关系助人者或家庭咨询进阶用户</li></ul>
+            </section>
+            <section>
+              <h4>根据用户需求的课程研发思路</h4>
+              <ul><li>在现有 NLP、催眠证书班之外，补一个“家庭关系/亲子关系”方向的证书班或系统实操课，例如家庭辅导、亲子沟通评估、家庭关系介入等模块</li><li>围绕“简快大部分用户从亲子主题进入”的现实路径，设计“亲子主题引流课 → 家庭关系实操训练营 → 家庭辅导证书班”的转化链路，让用户从自助需求顺滑升级到助人需求</li></ul>
+            </section>
+          </div>
+        </article>
+        
+    <article class="gap-card" style="--theme-bg:#DDEDE7; --theme-border:#4C8D79; --theme-tag:#2F6A57;">
+      <div class="gap-card-head">
+        <div class="theme-kicker">新增栏目</div>
+        <h3>家庭辅导证书班/家庭技术入门班</h3>
+      </div>
+      <div class="gap-columns">
+        <section>
+          <h4>课程思路框架</h4>
+          <ul><li>这不是补一个泛泛的新证书，而是围绕简快已有的亲子入口，搭建一条更顺滑的家庭助人专业路径</li><li>目标用户不是传统心理学出身者，而是已经在亲子、家庭、沟通主题里被激活的高意愿用户，包括家长型助人者、教育从业者、社群带领者、泛心理导师</li></ul>
+        </section>
+        <section>
+          <h4>研发与链路建议</h4>
+          <ul><li>课程设计上突出刻意练习和双师陪练：主讲老师负责框架拆解与示范，助教/陪练老师负责演练反馈、作业复盘和案例讨论，形成“知识框架 + 示范观摩 + 小练习 + 反馈”结构</li><li>结合上面的用户路径，可把链路改成“亲子/家庭主题引流课 → 家庭关系训练营/案例营 → 家庭技术入门班 → 家庭辅导证书班”，并在每个阶段加入练习、答疑、反馈与案例复盘，让用户在真实家庭议题里逐步建立能力感</li></ul>
+        </section>
+      </div>
+    </article>
+    
+    </section>
+    <p class="footer-note">说明：网页编辑内容保存到当前浏览器的本地存储，不会自动回写 Excel。如需，我下一步可以继续帮你把“缺口分析”也做成可编辑模式，或者增加“按用户人群筛选缺口”的能力。</p>
+  </main>
+
+  <script>
+    const STORAGE_KEY = "jk-course-map-editable-v3";
+    const editableNodes = Array.from(document.querySelectorAll("[data-editable]"));
+
+    function collectState() {
+      const state = {};
+      editableNodes.forEach((node) => {
+        state[node.dataset.editable] = node.innerHTML;
+      });
+      return state;
+    }
+
+    function applyState(state) {
+      editableNodes.forEach((node) => {
+        if (state[node.dataset.editable] !== undefined) {
+          node.innerHTML = state[node.dataset.editable];
+        }
+      });
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(collectState()));
+      alert("已保存到当前浏览器本地。");
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return;
+      try {
+        const state = JSON.parse(raw);
+        applyState(state);
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    function resetState() {
+      localStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    }
+
+    function exportHtml() {
+      const doc = document.documentElement.outerHTML;
+      const blob = new Blob([doc], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "简快课程体系_可视化网页_编辑版.html";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(a.href);
+    }
+
+    document.getElementById("saveBtn").addEventListener("click", saveState);
+    document.getElementById("resetBtn").addEventListener("click", resetState);
+    document.getElementById("exportBtn").addEventListener("click", exportHtml);
+
+    loadState();
+  </script>
+</body>
+</html>
